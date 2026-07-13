@@ -1,0 +1,4 @@
+opencv-python>=4.10.0
+onnxruntime>=1.16.0
+numpy>=1.24.4
+gradio>=5.0.0

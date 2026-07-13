@@ -1,0 +1,43 @@
+# ─── Android Build ───────────────────────────────────────
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/app/libs/
+android/.idea/
+*.iml
+*.class
+*.apk
+*.aab
+*.aar
+
+# ─── Python ──────────────────────────────────────────────
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+venv/
+pc_bridge/debug_output/
+
+# ─── IDE & Editor ────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ─── OS ──────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ─── Runtime ─────────────────────────────────────────────
+.bridge_pid
+start_bridge.sh
+
+# ─── External Dependencies (download separately) ─────────
+gradle-*.zip
+OpenCV-android-sdk/
+Pikafish.*/
+pc_bridge/
