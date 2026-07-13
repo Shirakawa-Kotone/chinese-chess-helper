@@ -17,7 +17,9 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
-    // ─── 从 .env 文件加载签名配置（不提交到 git） ───
+    // ─── 签名配置（从 .env 或环境变量读取） ───
+    // 复制 .env.example 为 .env 并填入自己的密码即可。
+    // 不做 release 签名的话跳过此步骤，debug 构建不受影响。
     val envFile = file("../../.env")
     val envVars = mutableMapOf<String, String>()
     if (envFile.exists()) {
