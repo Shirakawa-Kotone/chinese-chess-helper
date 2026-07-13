@@ -17,12 +17,24 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    // ─── 从 .env 文件加载签名配置（不提交到 git） ───
+    val envFile = file("../../.env")
+    val envVars = mutableMapOf<String, String>()
+    if (envFile.exists()) {
+        envFile.readLines().forEach { line ->
+            val parts = line.trim().split("=", limit = 2)
+            if (parts.size == 2) envVars[parts[0]] = parts[1]
+        }
+    }
+    fun env(key: String, default: String = ""): String =
+        System.getenv(key) ?: envVars[key] ?: default
+
     signingConfigs {
         create("release") {
             storeFile = file("../release.keystore")
-            storePassword = System.getenv("KEYSTORE_PASS") ?: "Chess@2026"
-            keyAlias = System.getenv("KEY_ALIAS") ?: "chess-release"
-            keyPassword = System.getenv("KEY_PASS") ?: "Chess@2026"
+            storePassword = env("KEYSTORE_PASS")
+            keyAlias = env("KEY_ALIAS", "chess-release")
+            keyPassword = env("KEY_PASS")
         }
     }
 

@@ -43,3 +43,4 @@ Pikafish.*/
 pc_bridge/
 opencv-*.zip
 *.keystore
+.env
