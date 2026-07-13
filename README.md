@@ -20,10 +20,32 @@
 
 无需 PC 配合，Android 设备独立运行识别与分析：
 
-1. 用 **Android Studio Hedgehog+** 打开 `android/` 目录
-2. 等待 Gradle 同步完成
-3. 配置 OpenCV Android SDK（[下载](https://opencv.org/releases/) → File → New → Import Module → 选择 `OpenCV-android-sdk/sdk/java`）
-4. 连接 Android 8.0+ 设备，直接运行
+#### 环境准备
+
+```bash
+# 1. 安装 OpenCV Android SDK
+#     下载: https://github.com/opencv/opencv/releases/download/4.9.0/opencv-4.9.0-android-sdk.zip
+#     解压到项目目录，保持 OpenCV-android-sdk/sdk/build.gradle 结构
+
+# 2. 配置签名（仅 release 需要，debug 可跳过）
+cp .env.example .env
+# 编辑 .env，填入自己的 keystore 密码
+```
+
+#### 构建运行
+
+```bash
+# debug 构建（不需要 .env / keystore）
+cd android
+./gradlew assembleDebug
+
+# release 构建（需先配置 .env）
+export KEYSTORE_PASS=<密码>
+export KEY_PASS=<密码>
+./gradlew assembleRelease
+```
+
+或用 **Android Studio Hedgehog+** 打开 `android/` 目录，Gradle 同步后直接运行。Android Studio 会自动识别 OpenCV SDK 模块。
 
 App 内置：
 - ONNX 模型文件（`assets/models/`）用于板上翻棋识别
