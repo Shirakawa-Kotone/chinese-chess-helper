@@ -112,10 +112,10 @@ class LocalPikafishEngine(private val context: Context) {
             return AnalysisResult(null, null, null, "Engine binary not found")
         }
 
-        // ─── Fix FEN case convention ───
-        // Pikafish (UCCI convention): uppercase=Red, lowercase=Black
-        // App convention:              uppercase=Black, lowercase=Red
-        // Swap case so Pikafish sees correct piece colors.
+        // ─── FEN case convention ───
+        // boardToFen() produces standard Xiangqi FEN: lowercase=Red, uppercase=Black.
+        // Pikafish (UCI-derived) expects: uppercase=Red (first player), lowercase=Black.
+        // Swap case to convert.
         val fenParts = fen.split(" ")
         val boardPart = if (fenParts.isNotEmpty()) {
             fenParts[0].map { c ->
@@ -127,6 +127,7 @@ class LocalPikafishEngine(private val context: Context) {
         } else {
             boardPart
         }
+        Log.d(TAG, "Analyzing fen=$fen, fixedFen=$fixedFen, movetime=${movetime}ms")
 
         try {
             // Launch engine process
@@ -164,7 +165,14 @@ class LocalPikafishEngine(private val context: Context) {
             // Parse
             val result = parseAnalysisOutput(output)
 
-            Log.d(TAG, "Analysis: bestMove=${result.bestMove}, score=${result.score}")
+            Log.d(TAG, "Analysis: bestMove=${result.bestMove}, ponder=${result.ponder}, score=${result.score}")
+            if (result.bestMove != null && result.bestMove.length >= 4) {
+                val bm = result.bestMove
+                val engFromRank = bm[1] - '0'
+                val engToRank = bm[3] - '0'
+                Log.d(TAG, "Rank mapping: engine rank $engFromRank→app row ${9-engFromRank}, $engToRank→${9-engToRank}")
+            }
+            Log.d(TAG, "Engine raw output:\n$output")
 
             return result
 

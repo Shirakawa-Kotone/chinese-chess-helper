@@ -191,6 +191,36 @@ class ResultActivity : AppCompatActivity() {
         val bestMove = response.bestMove ?: ""
         val ponder = response.ponder ?: ""
 
+        // ─── Validate the recommended move ───
+        val moveValid = android.util.Log.d("MoveValidation", "validating $bestMove on board")
+        if (bestMove.length >= 4) {
+            val parsed = FENConverter.parseUciMove(bestMove)
+            if (parsed != null) {
+                val (from, to) = parsed
+                val piece = board.board[from.first][from.second]
+                android.util.Log.d("MoveValidation",
+                    "move=$bestMove from=(${from.first},${from.second}) to=(${to.first},${to.second}) " +
+                    "piece=${piece?.displayName ?: "null"} color=${piece?.color}")
+                if (piece == null) {
+                    android.util.Log.w("MoveValidation",
+                        "ILLEGAL: piece not found at source (${from.first},${from.second})!")
+                } else if (piece.color != board.sideToMove) {
+                    android.util.Log.w("MoveValidation",
+                        "ILLEGAL: ${piece.color} piece moves but it's ${board.sideToMove} turn!")
+                } else if (piece.type == ChessPiece.PieceType.PAWN) {
+                    val isRed = piece.color == ChessPiece.PieceColor.RED
+                    val rowDiff = to.first - from.first
+                    val colDiff = to.second - from.second
+                    val hasCrossedRiver = if (isRed) to.first <= 4 else to.first >= 5
+                    if (colDiff != 0 && rowDiff == 0 && !hasCrossedRiver) {
+                        android.util.Log.w("MoveValidation",
+                            "ILLEGAL: ${piece.color} PAWN at (${from.first},${from.second}) " +
+                            "moves sideways but row=${from.first} hasn't crossed river!")
+                    }
+                }
+            }
+        }
+
         val (bestCn, ponderCn) = UciToChineseConverter.convertPair(bestMove, ponder, board)
 
         // Big Chinese notation display

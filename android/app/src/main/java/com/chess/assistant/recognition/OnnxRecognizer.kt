@@ -211,6 +211,7 @@ class OnnxRecognizer(private val context: Context) {
             val elapsed = System.currentTimeMillis() - startMs
             Log.d(TAG, "Recognition done: $pieceCount pieces, ${"%.2f".format(avgConf)} conf, ${elapsed}ms")
             Log.d(TAG, "FEN: $fen")
+            Log.d(TAG, "Side to move: ${board.sideToMove} (verify this is correct!)")
 
             return RecognitionResult(board, fen, avgConf, warpedBitmap)
 
