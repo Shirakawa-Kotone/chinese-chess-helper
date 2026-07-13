@@ -42,3 +42,4 @@ OpenCV-android-sdk/
 Pikafish.*/
 pc_bridge/
 opencv-*.zip
+*.keystore
